@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-sand-200 text-ink-800 font-body antialiased;
+}
+
+::selection {
+  @apply bg-gold-200 text-ink-900;
+}
+
+/* Focus visibility for accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #E8A33D;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD9E5;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9FB6CB;
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-teal-500 px-6 py-3 text-sm font-semibold text-white shadow-soft transition-all duration-200 hover:bg-teal-600 hover:shadow-card active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink-100 bg-white px-6 py-3 text-sm font-semibold text-ink-700 shadow-soft transition-all duration-200 hover:border-teal-300 hover:text-teal-600 active:scale-[0.98];
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold-400 px-6 py-3 text-sm font-semibold text-ink-900 shadow-soft transition-all duration-200 hover:bg-gold-500 hover:shadow-card active:scale-[0.98];
+  }
+
+  .card-surface {
+    @apply rounded-xl2 border border-ink-50 bg-white shadow-card;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-ink-100 bg-white px-4 py-3 text-sm text-ink-800 placeholder:text-ink-300 transition-colors focus:border-teal-400 focus:outline-none;
+  }
+
+  .label-eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.18em] text-teal-500;
+  }
+}
